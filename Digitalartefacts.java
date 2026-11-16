@@ -10,7 +10,13 @@ public class Digitalartefacts{
 
 
     public static boolean checkpass(String enterusername, String enterpassword,  String username, String password){
-      return enterusername.equals(username) && enterpassword.equals(password);
+        return enterusername.equals(username) && enterpassword.equals(password);
+    }
+    public static void receipt()
+    {
+        System.out.println("Discount applying....");
+        System.out.println("Your total is: £ " + total);
+        System.out.println("Thank you for shopping with us, we hope to see you again soon");
     }
 
 
@@ -146,14 +152,14 @@ public class Digitalartefacts{
     public static void kidsclothing()
     {
         Product[] items = 
-{
-            new Product("T-Shirt", 15),
+        {
+            new Product("T-Shirt", 15), //items put in an array as well as using OOP 
             new Product("Jeans", 30),
             new Product("Hoodie", 25)
         };
         do 
         {
-            System.out.println("Here are the items in Kids clothing: "); //going to store items in an array 
+            System.out.println("Here are the items in Kids clothing: "); 
             for (int i = 0; i < items.length; i++)
             {
                 System.out.println((i + 1) + ", " + items[i].getname() + " - £" + items[i].getprice());
@@ -191,8 +197,7 @@ public class Digitalartefacts{
     
     public static void accessories()
     {
-        Product[] items = 
-{
+        Product[] items = {
             new Product("Hat", 10),
             new Product("Bracelet", 7),
             new Product("Belt", 5)
@@ -239,6 +244,9 @@ public class Digitalartefacts{
 
     public static void main(String[] args)
     {
+    String enterusername;
+    String enterpassword;
+    boolean loginsuccessful;
     boolean login = false;
     String proceed = "yes";
     {
@@ -246,8 +254,7 @@ public class Digitalartefacts{
         System.out.println("Hello and welcome to ASOS, lets register you with us.");
         System.out.println("What is your first name?");
         String firstname = askuser.next();
-        System.out.println("What is your surname?");
-        String surname = askuser.next();
+        System.out.println("What is your surname?");        String surname = askuser.next();
         System.out.println("What is your DOB?");
         String dob = askuser.next();
         System.out.println("What is your email address?");
@@ -261,9 +268,7 @@ public class Digitalartefacts{
 
 
 
-       String enterusername;
-       String enterpassword;
-       boolean loginsuccessful;
+  
         do
             {
                 System.out.println("Please enter your username: ");
@@ -282,65 +287,54 @@ public class Digitalartefacts{
                 {
                     System.out.println("Incorrect username and password, please try again");
                 }
-            }
-                 while (loginsuccessful == false);
+            }while (loginsuccessful == false);
                  
     
        do 
-    {
-        System.out.println("Lets begin with your order, you have 4 categories to choose from");
-        System.out.println("Mens Clothing");
-        System.out.println("Womens Clothing");
-        System.out.println("Kids Clothing");
-        System.out.println("Acessories");
-        System.out.println("please select an option between 1-4");
+        {
+            System.out.println("Lets begin with your order, you have 4 categories to choose from");
+            System.out.println("Mens Clothing");
+            System.out.println("Womens Clothing");
+            System.out.println("Kids Clothing");
+            System.out.println("Acessories");
+            System.out.println("please select an option between 1-4");
 
-        int category = askuser.nextInt();
+            int category = askuser.nextInt();
 
-        while (category < 1 || category > 4)
-        {
-            System.out.println("You have not selected a category, please select an option between 1 - 4:"); //inputted this to validate that a category is chosen 
-            category = askuser.nextInt();
-        }
+            while (category < 1 || category > 4)
+            {
+                System.out.println("You have not selected a category, please select an option between 1 - 4:"); //inputted this to validate that a category is chosen 
+                category = askuser.nextInt();
+            }
 
-        if (category == 1)
-        {
-            mensclothing();
-        }
-        else if (category == 2)
-        {
-           womensclothing();
-        }
-        else if (category == 3)
-        {
-            kidsclothing();
-        }
-        else if (category == 4)
-        {
-            accessories();
-        }
-       
-   
-        System.out.println("Would you like to pick a category? Please enter yes or no: ");
-        proceed = askuser.next();
-    }
-    while(proceed.equalsIgnoreCase("yes"));
+            if (category == 1)
+            {
+                mensclothing();
+            }
+            else if (category == 2)
+            {
+            womensclothing();
+            }
+            else if (category == 3)
+            {
+                kidsclothing();
+            }
+            else if (category == 4)
+            {
+                accessories();
+            }
+        
+    
+            System.out.println("Would you like to pick a category? Please enter yes or no: ");
+            proceed = askuser.next();
+        }while(proceed.equalsIgnoreCase("yes"));
 
 
 
     System.out.println("Your shopping basket totals to: £ " + total);
     randomgen();
-    System.out.println("Discount applying....");
-    System.out.println("");
-    System.out.println("Your updated total is: £ " + total);
-
-
-
-
-
-
-    System.out.println("Your shopping trip has now ended.");
-}
+    receipt();
+        }
     }
 }
 
