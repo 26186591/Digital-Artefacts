@@ -1,23 +1,31 @@
 import java.util.Random;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Digitalartefacts{ 
     
     static Scanner askuser = new Scanner(System.in); // identifying the scanner here so I do ot need to pass multiple times
     static double total = 0;
     static String more = "yes";
+    static ArrayList<String> basket = new ArrayList<>();
 
 
 
     public static boolean checkpass(String enterusername, String enterpassword,  String username, String password){
         return enterusername.equals(username) && enterpassword.equals(password);
     }
-    public static void receipt()
+    public static void receipt(Customer customer)
     {
-        System.out.println("Discount applying....");
+        System.out.println("-----Customer receipt-----");
+        System.out.println("Name: " + customer.getFirstname() + " " + customer.getSurname());
+        System.out.println("DOB: " + customer.getDateofBirth());
+        System.out.println("Email: " + customer.getEmail());
+        System.out.println("Username: " + customer.getUsername());
+        for (String item : basket) {
+            System.out.println(item);
+        }
         System.out.println("Your total is: £ " + total);
         // here I will add a receipt function that will print out the total and the items purchased
-        System.out.println("Your receipt is: ");    
         System.out.println("Thank you for shopping with us, we hope to see you again soon");
     }
 
@@ -93,6 +101,7 @@ public class Digitalartefacts{
                 quantity = askuser.nextInt();
             }
                 int index = clothing - 1;
+                basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
                 System.out.println("you have selected " + items[index].getname());
                 total = total + (items[index].getprice() * quantity);
                 System.out.println("your total is: £ " +  total);
@@ -137,6 +146,7 @@ public class Digitalartefacts{
                     quantity = askuser.nextInt();
                 }
                     int index = clothing - 1;
+                    basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
                     System.out.println("you have selected " + items[index].getname());
                     total = total + (items[index].getprice() * quantity);
                     System.out.println("your total is: £ " +  total);
@@ -183,6 +193,7 @@ public class Digitalartefacts{
         
 
                 int index = clothing - 1;
+                basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
                     System.out.println("you have selected " + items[index].getname());
                     total = total + (items[index].getprice() * quantity);
                     System.out.println("your total is: £ " +  total);
@@ -228,6 +239,7 @@ public class Digitalartefacts{
 
                 
                     int index = accessory - 1;
+                    basket.add(items[index].getname() + " - £" + items[index].getprice() + " x " + quantity);
                     System.out.println("you have selected " + items[index].getname());
                     total = total + (items[index].getprice() * quantity);
                     System.out.println("your total is: £ " +  total);
@@ -341,10 +353,9 @@ public class Digitalartefacts{
 
     System.out.println("Your shopping basket totals to: £ " + total);
     randomgen();
-    receipt();
-    // after this im going to print a customer summary with the details of the customer and the total of their basket
+    receipt(customer);
     }
-    }
+}
 }
 
         
