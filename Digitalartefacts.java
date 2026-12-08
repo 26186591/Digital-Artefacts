@@ -16,24 +16,25 @@ public class Digitalartefacts{
     }
     public static void receipt(Customer customer)
     {
-        System.out.println("-----Customer receipt-----");
+        System.out.println("----- Customer receipt ----");
         System.out.println("Name: " + customer.getFirstname() + " " + customer.getSurname());
         System.out.println("DOB: " + customer.getDateofBirth());
         System.out.println("Email: " + customer.getEmail());
         System.out.println("Username: " + customer.getUsername());
         for (String item : basket) {
+            System.out.println("These are the items you have purchased: ");
             System.out.println(item);
         }
         System.out.println("Your total is: £ " + total);
         // here I will add a receipt function that will print out the total and the items purchased
-        System.out.println("Thank you for shopping with us, we hope to see you again soon");
+        System.out.println("Thank you for shopping with us, we hope to see you again soon!");
     }
 
 
     public static void randomgen()
     {
-        System.out.println("We have a random generator game where you can win a certain discount on your asos basket");
-        System.out.println("respond with yes if you would like this discount applied");
+        System.out.println("Before checkout, play our random generator game for a chance to win an exclusive discount on your ASOS basket.");
+        System.out.println("Please respond with yes to apply this discount to your shopping basket.");
         String response = askuser.next();
         if (response.equalsIgnoreCase("yes"))
             {
@@ -46,22 +47,22 @@ public class Digitalartefacts{
 
                 if (random1 < 6 && random2 < 6 && random3 < 6)
                 {
-                    System.out.println("you have won a 35% discount on your shopping basket");
+                    System.out.println("You have won a 35% discount on your shopping basket1");
                     total = total * 65 / 100;
                 }
                 else if (random1 < 10 && random2 < 10 && random3 < 10)
                 {
-                    System.out.println("you have won a 25% discount on your shopping basket");
+                    System.out.println("You have won a 25% discount on your shopping basket!");
                     total = total * 75 / 100;
                 }
                 else 
                 {
-                    System.out.println("You have not been eligible for a discount");
+                    System.out.println("You have not been eligible for a discount.");
                 }
             }
         else 
             {
-                System.out.println("no discount has been applied");
+                System.out.println("No discount has been applied.");
             }
     }
         
@@ -85,26 +86,51 @@ public class Digitalartefacts{
             }
 
             System.out.println("Please select an option between 1-3");
-            Integer clothing = askuser.nextInt(); 
-
-            while (clothing < 1 || clothing > items.length)
+            Integer clothing = 0;
+            while (true)
             {
-                System.out.println("You have selected an invalid option, please select a option between 1-3:"); //added this to prevent out of boundary category to be chosen 
-                clothing = askuser.nextInt();
+                try
+                {
+                    clothing = askuser.nextInt();
+                    if (clothing >= 1 && clothing <= items.length)
+                        {
+                            break;
+                        } 
+                        System.out.println("You have selected an invalid option...");
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
             }
-            System.out.println("how many would you like?");
-            int quantity = askuser.nextInt();
 
-            while (quantity < 1)
+            System.out.println("How many would you like?");
+            int quantity = 0;
+            while (true)
             {
-                System.out.println("You have selected an invalid quantity, please select again"); //added this to prevent out of boundary category to be chosen 
-                quantity = askuser.nextInt();
+                try
+                {
+                    quantity = askuser.nextInt();
+                    if (quantity > 0)
+                    {
+                        break;
+                    }
+                    System.out.println("You have seleceted an invalid quatity, please choose a number of how many you would like");
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
+
             }
+            
                 int index = clothing - 1;
                 basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
-                System.out.println("you have selected " + items[index].getname());
+                System.out.println("You have selected " + items[index].getname());
                 total = total + (items[index].getprice() * quantity);
-                System.out.println("your total is: £ " +  total);
+                System.out.println("Your total is: £ " +  total);
         
             
             System.out.println("Would you like to select another item? ");
@@ -132,28 +158,56 @@ public class Digitalartefacts{
                 }
 
                 System.out.println("Please select an option between 1-3");
-                Integer clothing = askuser.nextInt(); 
-                while (clothing < 1 || clothing > items.length)
+                Integer clothing = 0;
+            while (true)
+            {
+                try
                 {
-                    System.out.println("You have selected an invalid option, please select a option between 1-3:"); //added this to prevent out of boundary category to be chosen 
                     clothing = askuser.nextInt();
+                    if (clothing >= 1 && clothing <= items.length)
+                        {
+                            break;
+                        } 
+                        System.out.println("You have selected an invalid option...");
                 }
-                System.out.println("how many would you like?");
-                int quantity = askuser.nextInt();
-                while (quantity < 1)
+                catch (Exception e)
                 {
-                    System.out.println("You have selected an invalid quantity, please select again"); //added this to prevent out of boundary category to be chosen 
-                    quantity = askuser.nextInt();
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
                 }
-                    int index = clothing - 1;
-                    basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
-                    System.out.println("you have selected " + items[index].getname());
-                    total = total + (items[index].getprice() * quantity);
-                    System.out.println("your total is: £ " +  total);
+            }
+
+            System.out.println("How many would you like?");
+            int quantity = 0;
+            while (true)
+            {
+                try
+                {
+                    quantity = askuser.nextInt();
+                    if (quantity > 0)
+                    {
+                        break;
+                    }
+                    System.out.println("You have seleceted an invalid quatity, please choose a number of how many you would like");
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
+
+            }
             
-                System.out.println("Would you like to select another item? ");
-                more = askuser.next();
-            }while (more.equalsIgnoreCase("yes"));
+                int index = clothing - 1;
+                basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
+                System.out.println("You have selected " + items[index].getname());
+                total = total + (items[index].getprice() * quantity);
+                System.out.println("Your total is: £ " +  total);
+        
+            
+            System.out.println("Would you like to select another item? ");
+            more = askuser.next();
+        }while (more.equalsIgnoreCase("yes"));
            
     }
     
@@ -176,31 +230,56 @@ public class Digitalartefacts{
                 }
 
                 System.out.println("Please select an option between 1-3");
-                Integer clothing = askuser.nextInt(); 
-
-                while (clothing < 1 || clothing > items.length)
+                 Integer clothing = 0;
+            while (true)
+            {
+                try
                 {
-                    System.out.println("You have selected an invalid option, please select a option between 1-3:"); //added this to prevent out of boundary category to be chosen 
                     clothing = askuser.nextInt();
+                    if (clothing >= 1 && clothing <= items.length)
+                        {
+                            break;
+                        } 
+                        System.out.println("You have selected an invalid option...");
                 }
-                System.out.println("how many would you like?");
-                int quantity = askuser.nextInt();
-                while (quantity < 1)
+                catch (Exception e)
                 {
-                    System.out.println("You have selected an invalid quantity, please select again"); //added this to prevent out of boundary category to be chosen 
-                    quantity = askuser.nextInt();
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
                 }
-        
+            }
 
+            System.out.println("How many would you like?");
+            int quantity = 0;
+            while (true)
+            {
+                try
+                {
+                    quantity = askuser.nextInt();
+                    if (quantity > 0)
+                    {
+                        break;
+                    }
+                    System.out.println("You have seleceted an invalid quatity, please choose a number of how many you would like");
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
+
+            }
+            
                 int index = clothing - 1;
                 basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
-                    System.out.println("you have selected " + items[index].getname());
-                    total = total + (items[index].getprice() * quantity);
-                    System.out.println("your total is: £ " +  total);
+                System.out.println("You have selected " + items[index].getname());
+                total = total + (items[index].getprice() * quantity);
+                System.out.println("Your total is: £ " +  total);
+        
             
-                System.out.println("Would you like to select another item? ");
-                more = askuser.next();
-            }while (more.equalsIgnoreCase("yes"));
+            System.out.println("Would you like to select another item? ");
+            more = askuser.next();
+        }while (more.equalsIgnoreCase("yes"));
            
     }
     
@@ -221,33 +300,56 @@ public class Digitalartefacts{
                 }
 
                 System.out.println("Please select an option between 1-3");
-                Integer accessory = askuser.nextInt(); 
-
-                while (accessory < 1 || accessory > items.length)
+                 Integer clothing = 0;
+            while (true)
+            {
+                try
                 {
-                    System.out.println("You have selected an invalid option, please select a option between 1-3:"); //added this to prevent out of boundary category to be chosen 
-                    accessory = askuser.nextInt();
+                    clothing = askuser.nextInt();
+                    if (clothing >= 1 && clothing <= items.length)
+                        {
+                            break;
+                        } 
+                        System.out.println("You have selected an invalid option...");
                 }
-                System.out.println("how many would you like?");
-                int quantity = askuser.nextInt();
-                while (quantity < 1)
+                catch (Exception e)
                 {
-                    System.out.println("You have selected an invalid quantity, please select again"); //added this to prevent out of boundary category to be chosen 
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
+            }
+
+            System.out.println("How many would you like?");
+            int quantity = 0;
+            while (true)
+            {
+                try
+                {
                     quantity = askuser.nextInt();
+                    if (quantity > 0)
+                    {
+                        break;
+                    }
+                    System.out.println("You have seleceted an invalid quatity, please choose a number of how many you would like.");
                 }
-        
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                }
 
-                
-                    int index = accessory - 1;
-                    basket.add(items[index].getname() + " - £" + items[index].getprice() + " x " + quantity);
-                    System.out.println("you have selected " + items[index].getname());
-                    total = total + (items[index].getprice() * quantity);
-                    System.out.println("your total is: £ " +  total);
+            }
             
-                System.out.println("Would you like to select another item? ");
-                more = askuser.next();
-            }while (more.equalsIgnoreCase("yes"));
-           
+                int index = clothing - 1;
+                basket.add(items[index].getname() + " x" + quantity + " - £" + (items[index].getprice() * quantity));
+                System.out.println("You have selected " + items[index].getname());
+                total = total + (items[index].getprice() * quantity);
+                System.out.println("Your total is: £ " +  total);
+        
+            
+            System.out.println("Would you like to select another item? ");
+            more = askuser.next();
+        }while (more.equalsIgnoreCase("yes"));
     }
     
 
@@ -264,11 +366,22 @@ public class Digitalartefacts{
         System.out.println("Hello and welcome to ASOS, lets register you with us.");
         System.out.println("What is your first name?");
         String firstname = askuser.next();
-        System.out.println("What is your surname?");        String surname = askuser.next();
-        System.out.println("What is your DOB?");
+        System.out.println("What is your surname?");        
+        String surname = askuser.next();
+        System.out.println("What is your DOB? (DD/MM/YYYY)");
         String dob = askuser.next();
+        while (!dob.matches("\\d{2}/\\d{2}/\\d{4}"))
+        {
+            System.out.println("Invalid DOB format. Please use DD/MM/YYYY:");
+            dob = askuser.next();
+        }
         System.out.println("What is your email address?");
         String email = askuser.next();
+        while (!email.contains("@"))
+        {
+            System.out.println("Invalid email. Please enter an email containing '@':"); // added input validation so email is correct
+            email = askuser.next();
+        }
         System.out.println("Please enter your username: ");
         String username = askuser.next();
         System.out.println("Please enter your password: ");
@@ -301,11 +414,11 @@ public class Digitalartefacts{
             
                 if (loginsuccessful)
                 {
-                    System.out.println("valid username lets get you logged in");
+                    System.out.println("Valid username lets get you logged in");
                 }
                 else 
                 {
-                    System.out.println("Incorrect username and password, please try again");
+                    System.out.println("Incorrect username and password, Please try again");
                 }
             }while (loginsuccessful == false);
                  
@@ -319,13 +432,29 @@ public class Digitalartefacts{
             System.out.println("Acessories");
             System.out.println("please select an option between 1-4");
 
-            int category = askuser.nextInt();
-
-            while (category < 1 || category > 4)
+            int category = 0;
+            while (true)
             {
-                System.out.println("You have not selected a category, please select an option between 1 - 4:"); //inputted this to validate that a category is chosen 
-                category = askuser.nextInt();
+                try 
+                {
+                    category = askuser.nextInt();
+
+                    if (category >= 1 && category <= 4)
+                    {
+                        break;
+                    }
+                    System.out.println("You have not selected a category, please select an option between 1 - 4:"); //inputted this to validate that a category is chosen 
+
+
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Please enter a valid number.");
+                    askuser.nextLine();
+                
+                }
             }
+        
 
             if (category == 1)
             {
